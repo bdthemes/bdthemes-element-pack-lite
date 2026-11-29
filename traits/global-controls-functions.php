@@ -20143,7 +20143,7 @@ trait Global_Controls_Functions {
 		    $response    = wp_remote_post('https://api.twitter.com/oauth2/token', [
 		        'method'      => 'POST',
 		        'httpversion' => '1.1',
-		        'sslverify'   => false,
+		        'sslverify'   => true,
 		        'blocking'    => true,
 		        'headers'     => [
 		            'Authorization' => 'Basic ' . $credentials,
@@ -20163,7 +20163,7 @@ trait Global_Controls_Functions {
 		$response = wp_remote_get('https://api.twitter.com/1.1/statuses/user_timeline.json?screen_name=' . $username . '&count=999&tweet_mode=extended', [
 		    'httpversion' => '1.1',
 		    'blocking'    => true,
-		    'sslverify'   => false,
+		    'sslverify'   => true,
 		    'headers'     => [
 		        'Authorization' => "Bearer $access_token",
 		    ],
@@ -28207,7 +28207,7 @@ trait Global_Controls_Functions {
 		// Download image
 		$response = wp_remote_get( $image_url, array(
 			'timeout' => 30,
-			'sslverify' => false
+			'sslverify' => true
 		) );
 		
 		if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) {

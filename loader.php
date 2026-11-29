@@ -681,6 +681,48 @@ class Element_Pack_Loader {
         return SVG_Support::get_instance();
     }
 
+    /**
+     * Widgets that print another plugin's form. After a failed or non-AJAX
+     * submission those plugins print the submitted values back into the form.
+     * See escape_form_shortcodes().
+     */
+    const FORM_WIDGETS = [
+        'bdt-contact-form-7',
+        'bdt-fluent-forms',
+        'bdt-formidable-forms',
+        'bdt-forminator-forms',
+        'bdt-ninja-form',
+        'bdt-we-form',
+    ];
+
+    /**
+     * `elementor/widget/render_content`: escape the square brackets in the output
+     * of FORM_WIDGETS.
+     *
+     * Elementor output is part of the_content, and core runs do_shortcode() on it
+     * afterwards. A visitor's submitted value that the form plugin prints back
+     * would otherwise run as a shortcode in the page they get back. The form
+     * plugin's own shortcode output is never scanned for shortcodes again. The
+     * entities display as the same characters. A site that relies on shortcodes
+     * inside form markup can return false from
+     * `element_pack/forms/escape_shortcode_brackets`.
+     *
+     * @param string                 $content Rendered widget HTML.
+     * @param \Elementor\Widget_Base $widget  The widget.
+     * @return string
+     */
+    public static function escape_form_shortcodes( $content, $widget ) {
+        if ( ! is_object( $widget ) || ! method_exists( $widget, 'get_name' ) || ! in_array( $widget->get_name(), self::FORM_WIDGETS, true ) ) {
+            return $content;
+        }
+
+        if ( ! apply_filters( 'element_pack/forms/escape_shortcode_brackets', true, $widget ) ) {
+            return $content;
+        }
+
+        return element_pack_escape_shortcode_brackets_in_html( $content );
+    }
+
     private function setup_hooks() {
 
         add_action('elementor/controls/register', [$this, 'ElementPack_Json_File_Import_register_controls']);
@@ -697,6 +739,8 @@ class Element_Pack_Loader {
 
         add_action('elementor/preview/enqueue_styles', [$this, 'enqueue_preview_styles']);
         add_action('elementor/editor/after_enqueue_scripts', [$this, 'enqueue_editor_scripts']);
+
+        add_filter( 'elementor/widget/render_content', [ __CLASS__, 'escape_form_shortcodes' ], 10, 2 );
 
         
         // For frontend css load
