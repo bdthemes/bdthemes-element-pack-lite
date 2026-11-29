@@ -137,11 +137,11 @@ Privacy Policy: https://bdthemes.com/privacy-policy/
 
 = Element Pack newsletter (BdThemes) =
 Used to send the Element Pack newsletter (news, tips and security notices) to administrators
-who ask for it.
-Data sent: only if an administrator ticks the newsletter checkbox on the setup wizard's welcome
-screen (it is unticked by default) and then clicks "Get Started", the plugin sends the email
+who subscribe in the setup wizard.
+Data sent: when an administrator clicks "Get Started" on the setup wizard's welcome screen with
+the newsletter checkbox ticked (it is ticked by default), the plugin sends the email
 address entered there, together with the first and last name from that administrator's
-WordPress profile, to marketing.sigmative.com. Nothing is sent when the box is left unticked.
+WordPress profile, to marketing.sigmative.com. Nothing is sent when the box is unticked.
 Service provided by BdThemes.
 Terms: https://elementpack.pro/terms-and-conditions/
 Privacy Policy: https://bdthemes.com/privacy-policy/
