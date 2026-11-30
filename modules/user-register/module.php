@@ -129,10 +129,11 @@
 					$settings = $this->get_request_form_settings( $post_id, $widget_id, 'bdt-user-register' );
 					
 					$email                = isset($_REQUEST['email']) ? sanitize_email( wp_unslash( $_REQUEST['email'] ) ) : '';
-					// The password is intentionally left unfiltered — sanitizing it would
-					// silently change what the user typed. wp_insert_user() hashes it.
-					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw password required by wp_insert_user().
-					$password             = isset($_REQUEST['password']) ? wp_unslash( $_REQUEST['password'] ) : NULL  ;
+					// The password is intentionally left unfiltered and slashed: wp-login.php, wp_signon()
+					// and this plugin's ajax login all check the slashed form, so hashing the unslashed
+					// one locked out passwords containing ' " or \. wp_insert_user() hashes it as given.
+					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw, slashed password, as wp_signon() checks it.
+					$password             = isset( $_REQUEST['password'] ) && is_string( $_REQUEST['password'] ) ? $_REQUEST['password'] : NULL;
 					// Whether the form has a password field comes from the saved form, never from the
 					// request: otherwise anyone could set the password of an account created for an
 					// e-mail address they do not own on a form that only asks for the address.
