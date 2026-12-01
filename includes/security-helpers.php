@@ -50,11 +50,35 @@ if ( ! function_exists( 'element_pack_render_template' ) ) {
 	 * @return string
 	 */
 	function element_pack_render_template( $id, $with_css = true ) {
+		$id = absint( $id );
+
+		/*
+		 * On a multilingual site the stored ID points at the template picked in the
+		 * language the page was built in, so resolve it to the current language first.
+		 * `wpml_object_id` is the filter WPML itself uses for this, and the `true`
+		 * argument keeps the original template when it has no translation. The
+		 * `has_filter()` guard keeps the extra lookup off sites without a multilingual
+		 * plugin, and the resolved ID is what the access check below runs on, so a
+		 * translation that is draft, private or password protected is still refused.
+		 */
+		if ( $id && has_filter( 'wpml_object_id' ) ) {
+			$post_type = get_post_type( $id );
+
+			if ( $post_type ) {
+				$translated_id = apply_filters( 'wpml_object_id', $id, $post_type, true );
+				$translated_id = is_numeric( $translated_id ) ? (int) $translated_id : 0;
+
+				if ( $translated_id > 0 ) {
+					$id = $translated_id;
+				}
+			}
+		}
+
 		if ( ! element_pack_can_render_template( $id ) ) {
 			return '';
 		}
 
-		return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( absint( $id ), $with_css );
+		return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $id, $with_css );
 	}
 }
 

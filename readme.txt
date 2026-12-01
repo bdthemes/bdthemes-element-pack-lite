@@ -5,7 +5,7 @@ Tags: elementor widgets, widgets for elementor, elementor addons, AI elementor t
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4.0
-Stable tag: 10.0.17
+Stable tag: 10.0.18
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Elementor requires at least: 4.0.0
@@ -320,6 +320,13 @@ https://youtu.be/NhaIMIrFh1Q?si=GA64tzuOaEAYqAvV
 10. Others Elementor Widgets List
 
 == Changelog ==
+
+= 10.0.18 [1st December 2026] =
+
+* Fixed: WPML: widgets now show the translated Elementor template
+* Fixed: User Register: a password with a quote or backslash now works at login
+* Security: Shortcodes inside text other people wrote are shown as text, not run
+* Security: API calls now verify TLS
 
 = 10.0.17 [26th November 2026] =
 
