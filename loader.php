@@ -135,6 +135,9 @@ class Element_Pack_Loader {
         // Keeps UIkit component attributes out of content saved by users without unfiltered_html
         require_once BDTEP_INC_PATH . 'class-content-guard.php';
         Includes\Content_Guard::init();
+        // Suggested privacy policy text for the cookies the widgets set
+        require_once BDTEP_INC_PATH . 'class-privacy.php';
+        Includes\Privacy::init();
         // Loads UIkit/helper only where Element Pack is used, combines per-page assets
         require_once BDTEP_INC_PATH . 'class-asset-cache.php';
         require_once BDTEP_INC_PATH . 'class-page-assets.php';
