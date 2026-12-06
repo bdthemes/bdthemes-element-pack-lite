@@ -1146,7 +1146,8 @@ class Static_Carousel extends Module_Base {
 		if ( settings.autoplay === 'yes' ) {
 			swiperSettings.autoplay = {
 				delay: settings.autoplay_speed ? parseInt( settings.autoplay_speed, 10 ) : 5000,
-				disableOnInteraction: false
+				disableOnInteraction: false,
+				reverseDirection: settings.autoplay_reverse === 'yes'
 			};
 		}
 

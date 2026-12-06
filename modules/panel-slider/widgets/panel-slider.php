@@ -990,7 +990,7 @@ class Panel_Slider extends Module_Base {
 				'panel-slider' => [ 
 					'data-settings' => [ 
 						wp_json_encode( array_filter( [ 
-							"autoplay"        => ( "yes" == $settings["autoplay"] ) ? [ "delay" => $settings["autoplay_speed"] ] : false,
+							"autoplay"        => ( "yes" == $settings["autoplay"] ) ? [ "delay" => $settings["autoplay_speed"], "reverseDirection" => ( "yes" === ( $settings["autoplay_reverse"] ?? "" ) ) ] : false,
 							"loop"            => ( $settings["loop"] == "yes" ) ? true : false,
 							"speed"           => $settings["speed"]["size"],
 							"pauseOnHover"    => ( "yes" == $settings["pauseonhover"] ) ? true : false,
@@ -1282,7 +1282,7 @@ class Panel_Slider extends Module_Base {
 		};
 
 		if ( settings.autoplay === 'yes' ) {
-			swiperSettings.autoplay = { delay: parseInt( settings.autoplay_speed, 10 ) || 3000 };
+			swiperSettings.autoplay = { delay: parseInt( settings.autoplay_speed, 10 ) || 3000, reverseDirection: settings.autoplay_reverse === 'yes' };
 		}
 
 		swiperSettings.navigation = {
