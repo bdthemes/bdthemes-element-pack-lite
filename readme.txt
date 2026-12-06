@@ -324,6 +324,7 @@ https://youtu.be/NhaIMIrFh1Q?si=GA64tzuOaEAYqAvV
 = 10.0.20 [6th December 2026] =
 
 * Added: Sliders and carousels: a Reverse Direction switch under Autoplay plays the slides backwards (off by default)
+* Fixed: Sliders and carousels: going backwards (prev arrow or reverse autoplay) no longer skips a slide when Loop is on
 
 = 10.0.19 [2nd December 2026] =
 
