@@ -4620,6 +4620,16 @@ trait Global_Widget_Controls {
 			]
 		);
 		$this->add_control(
+			'autoplay_reverse',
+			[
+				'label'     => esc_html__( 'Reverse Direction', 'bdthemes-element-pack-lite' ) . BDTEP_NC,
+				'type'      => Controls_Manager::SWITCHER,
+				'condition' => [
+					'autoplay' => 'yes',
+				],
+			]
+		);
+		$this->add_control(
 			'pauseonhover',
 			[
 				'label' => esc_html__('Pause on Hover', 'bdthemes-element-pack-lite'),
@@ -8019,7 +8029,7 @@ trait Global_Widget_Controls {
 				'slider' => [
 					'data-settings' => [
 						wp_json_encode(array_filter([
-							"autoplay"       => ("yes" == $settings["autoplay"]) ? ["delay" => $settings["autoplay_speed"]] : false,
+							"autoplay"       => ("yes" == $settings["autoplay"]) ? ["delay" => $settings["autoplay_speed"], "reverseDirection" => ( "yes" === ( $settings["autoplay_reverse"] ?? "" ) )] : false,
 							"loop"           => ($settings["loop"] == "yes") ? true : false,
 							"speed"          => $settings["speed"]["size"],
 							"pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,

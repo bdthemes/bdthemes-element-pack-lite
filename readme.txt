@@ -321,6 +321,10 @@ https://youtu.be/NhaIMIrFh1Q?si=GA64tzuOaEAYqAvV
 
 == Changelog ==
 
+= 10.0.20 [6th December 2026] =
+
+* Added: Sliders and carousels: a Reverse Direction switch under Autoplay plays the slides backwards (off by default)
+
 = 10.0.19 [2nd December 2026] =
 
 * Added: Suggested privacy policy text for the cookies the plugin sets, under Tools > Privacy
