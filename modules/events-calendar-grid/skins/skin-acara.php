@@ -153,7 +153,7 @@ class Skin_Acara extends Elementor_Skin_Base {
 				<?php endif; ?>
 
 				<?php if ($address) : ?>
-					<a href="javascript:void(0);" bdt-tooltip="<?php echo esc_html(tribe_get_full_address()); ?>" class="ep-icon-location" aria-hidden="true"></a>
+					<a href="javascript:void(0);" bdt-tooltip="<?php echo element_pack_escape_shortcode_brackets(esc_attr(element_pack_tooltip_attr(element_pack_tooltip_kses(tribe_get_full_address())))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tooltip HTML kses'd and encoded once (UIkit inserts it as HTML), brackets turned into entities. ?>" class="ep-icon-location" aria-hidden="true"></a>
 				<?php endif; ?>
 
 			</div>

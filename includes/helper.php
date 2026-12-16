@@ -2135,7 +2135,13 @@ function element_pack_custom_excerpt( $limit = 25, $strip_shortcode = false, $tr
 		$output = strip_shortcodes( $output );
 	}
 
-	return wpautop( $output );
+	$output = wpautop( $output );
+
+	// strip_shortcodes() can leave bracketed text behind (unregistered tags, and
+	// escaped ones it unwraps), and the_content runs do_shortcode() over widget
+	// output. What is left is text, so its brackets are made inert; the kses-safe
+	// variant because callers pass the result through wp_kses_post().
+	return $strip_shortcode ? element_pack_escape_shortcode_brackets_kses_safe( $output ) : $output;
 }
 
 /**
@@ -3038,3 +3044,126 @@ if ( ! function_exists( 'element_pack_get_subsite_activation_source' ) ) {
 }
 
 // End: Custom CSS/JS Frontend Injection Functions
+/**
+ * ---------------------------------------------------------------------------
+ * Tooltip content escaping
+ * ---------------------------------------------------------------------------
+ *
+ * Tooltip scripts read their content from an HTML attribute and insert it as
+ * HTML. The browser decodes the attribute value once when it parses the tag,
+ * and esc_attr() does not double encode entities that are already there, so
+ * the value written into the attribute has to be the intended tooltip HTML
+ * encoded exactly once — no more, no less:
+ *
+ *   element_pack_tooltip_attr( element_pack_tooltip_kses( $user_text ) )
+ *
+ * Encoding once too few turns encoded markup into live markup; once too many
+ * shows the tags as literal text. Keep the two calls paired.
+ */
+
+if ( ! function_exists( 'element_pack_decode_entities' ) ) {
+	/**
+	 * Fully decode HTML entities, repeating so multi-encoded input collapses.
+	 *
+	 * @param string $text Raw user input.
+	 * @return string
+	 */
+	function element_pack_decode_entities( $text ) {
+		$text = (string) $text;
+
+		// Three passes is plenty for any realistic multi-encoded input.
+		for ( $i = 0; $i < 3; $i++ ) {
+			$decoded = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( $decoded === $text ) {
+				break;
+			}
+			$text = $decoded;
+		}
+
+		return $text;
+	}
+}
+
+if ( ! function_exists( 'element_pack_tooltip_allowed_html' ) ) {
+	/**
+	 * Tags a tooltip may contain.
+	 *
+	 * Deliberately narrow: formatting, links and images, nothing that can run
+	 * anything. Event handler attributes are not listed anywhere, so wp_kses()
+	 * drops them.
+	 *
+	 * @return array
+	 */
+	function element_pack_tooltip_allowed_html() {
+		$inline = [ 'class' => [], 'style' => [], 'id' => [] ];
+
+		$tags = [
+			'a'      => [ 'href' => [], 'title' => [], 'target' => [], 'rel' => [] ] + $inline,
+			'br'     => [],
+			'b'      => $inline,
+			'strong' => $inline,
+			'i'      => $inline,
+			'em'     => $inline,
+			'u'      => $inline,
+			's'      => $inline,
+			'small'  => $inline,
+			'sub'    => $inline,
+			'sup'    => $inline,
+			'code'   => $inline,
+			'span'   => $inline,
+			'p'      => $inline,
+			'div'    => $inline,
+			'ul'     => $inline,
+			'ol'     => $inline,
+			'li'     => $inline,
+			'h1'     => $inline,
+			'h2'     => $inline,
+			'h3'     => $inline,
+			'h4'     => $inline,
+			'h5'     => $inline,
+			'h6'     => $inline,
+			'img'    => [ 'src' => [], 'alt' => [], 'title' => [], 'width' => [], 'height' => [] ] + $inline,
+		];
+
+		/**
+		 * Filters the HTML allowed inside Element Pack tooltips.
+		 *
+		 * @param array $tags wp_kses() style allowed-tag list.
+		 */
+		return apply_filters( 'element_pack_tooltip_allowed_html', $tags );
+	}
+}
+
+if ( ! function_exists( 'element_pack_tooltip_kses' ) ) {
+	/**
+	 * Reduce user supplied tooltip content to a safe HTML fragment.
+	 *
+	 * Entities are decoded first, so wp_kses() checks the markup the browser
+	 * will eventually build rather than its encoded form.
+	 *
+	 * The return value is real HTML, not attribute ready. Pass it through
+	 * element_pack_tooltip_attr() before printing it into an attribute.
+	 *
+	 * @param string $text Raw user input.
+	 * @return string Safe HTML fragment.
+	 */
+	function element_pack_tooltip_kses( $text ) {
+		return wp_kses( element_pack_decode_entities( $text ), element_pack_tooltip_allowed_html() );
+	}
+}
+
+if ( ! function_exists( 'element_pack_tooltip_attr' ) ) {
+	/**
+	 * Encode a tooltip HTML fragment for an attribute.
+	 *
+	 * Exactly one layer, with double_encode on, because esc_attr() plus the
+	 * browser's own attribute decoding strips exactly one layer back off again
+	 * (see the note at the top of this section).
+	 *
+	 * @param string $html Safe HTML fragment, e.g. from element_pack_tooltip_kses().
+	 * @return string Value to hand to add_render_attribute()/esc_attr().
+	 */
+	function element_pack_tooltip_attr( $html ) {
+		return htmlspecialchars( (string) $html, ENT_QUOTES, 'UTF-8', true );
+	}
+}
