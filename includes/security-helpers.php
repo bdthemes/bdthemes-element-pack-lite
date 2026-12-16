@@ -190,6 +190,64 @@ if ( ! function_exists( 'element_pack_escape_shortcode_brackets_in_html' ) ) {
 	}
 }
 
+if ( ! function_exists( 'element_pack_escape_shortcode_brackets_kses_safe' ) ) {
+	/**
+	 * Turn the square brackets in HTML into something inert that also survives a
+	 * later kses pass.
+	 *
+	 * For markup that is filtered again after this function: a dynamic tag's
+	 * output becomes another widget's setting, which that widget usually passes
+	 * through wp_kses_post(), and some helpers return HTML their callers filter.
+	 * WordPress 7.0 and 7.1 decode character references in attribute values when
+	 * kses rebuilds a tag, so an entity there would become a bracket again. In
+	 * attribute values the brackets are therefore replaced: percent-encoded in URL
+	 * attributes and swapped for their fullwidth forms (U+FF3B, U+FF3D) in the
+	 * others. Text gets the hexadecimal references, which kses keeps.
+	 *
+	 * @param string $html HTML, already filtered by kses.
+	 * @return string
+	 */
+	function element_pack_escape_shortcode_brackets_kses_safe( $html ) {
+		$html = (string) $html;
+
+		if ( false === strpbrk( $html, '[]' ) && false === strpos( $html, '&' ) ) {
+			return $html;
+		}
+
+		if ( class_exists( 'WP_HTML_Tag_Processor' ) && false !== strpos( $html, '<' ) ) {
+			$url_attributes = array_merge( wp_kses_uri_attributes(), [ 'srcset' ] );
+			$tags           = new WP_HTML_Tag_Processor( $html );
+
+			while ( $tags->next_tag() ) {
+				foreach ( (array) $tags->get_attribute_names_with_prefix( '' ) as $name ) {
+					// The decoded value, so brackets written as references are found too.
+					$value = $tags->get_attribute( $name );
+
+					if ( ! is_string( $value ) || false === strpbrk( $value, '[]' ) ) {
+						continue;
+					}
+
+					$updated = $tags->set_attribute(
+						$name,
+						in_array( $name, $url_attributes, true )
+							? str_replace( [ '[', ']' ], [ '%5B', '%5D' ], $value )
+							: str_replace( [ '[', ']' ], [ "\u{FF3B}", "\u{FF3D}" ], $value )
+					);
+
+					// set_attribute() refuses a URL that esc_url() empties; drop it then.
+					if ( false === $updated ) {
+						$tags->remove_attribute( $name );
+					}
+				}
+			}
+
+			$html = $tags->get_updated_html();
+		}
+
+		return element_pack_escape_shortcode_brackets_in_html( $html );
+	}
+}
+
 if ( ! function_exists( 'element_pack_window_open_handler' ) ) {
 	/**
 	 * Build a safe window.open() call for an onclick attribute.

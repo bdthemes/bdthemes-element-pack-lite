@@ -7169,7 +7169,7 @@ trait Global_Controls_Functions {
 			printf(
 				'<div class="bdt-gallery-thumbnail"><img src="%1$s" alt="%2$s"></div>',
 				esc_url( $placeholder_img_src ),
-				esc_attr( get_the_title() )
+				element_pack_escape_shortcode_brackets( esc_attr( get_the_title() ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() output, brackets turned into entities.
 			);
 		} else {
 			echo '<div class="bdt-gallery-thumbnail">';
@@ -7177,7 +7177,7 @@ trait Global_Controls_Functions {
 				get_post_thumbnail_id(),
 				$thumb_size,
 				false,
-				[ 'alt' => esc_attr( get_the_title() ) ]
+				[ 'alt' => element_pack_escape_shortcode_brackets( esc_attr( get_the_title() ) ) ]
 			);
 			echo '</div>';
 		}
@@ -7195,7 +7195,7 @@ trait Global_Controls_Functions {
 			?>
 			<a href="<?php echo esc_url( get_permalink() ); ?>" target="<?php echo esc_attr( $target ); ?>">
 				<<?php echo esc_attr( $tag ); ?> class="bdt-gallery-item-title bdt-margin-remove">
-					<?php echo esc_html( get_the_title() ); ?>
+					<?php echo element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?>
 				</<?php echo esc_attr( $tag ); ?>>
 			</a>
 			<?php
@@ -7213,7 +7213,7 @@ trait Global_Controls_Functions {
 			?>
 			<a href="<?php echo esc_url( get_the_permalink() ); ?>"<?php echo $is_external ? ' target="_blank"' : ''; ?>>
 				<<?php echo esc_attr( $tag ); ?> class="bdt-gallery-item-title bdt-margin-remove">
-					<?php echo esc_html( get_the_title() ); ?>
+					<?php echo element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?>
 				</<?php echo esc_attr( $tag ); ?>>
 			</a>
 			<?php
@@ -7224,7 +7224,7 @@ trait Global_Controls_Functions {
 		?>
 		<a href="<?php echo esc_url( get_the_permalink() ); ?>" target="<?php echo esc_attr( $target ); ?>">
 			<<?php echo esc_attr( $tag ); ?> class="bdt-gallery-item-title bdt-margin-remove">
-				<?php echo esc_html( get_the_title() ); ?>
+				<?php echo element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?>
 			</<?php echo esc_attr( $tag ); ?>>
 		</a>
 		<?php
@@ -7335,7 +7335,7 @@ trait Global_Controls_Functions {
 				'lightbox-settings' => [
 					'class'                        => [ 'bdt-gallery-item-link', 'bdt-gallery-lightbox-item', $link_class ],
 					'data-elementor-open-lightbox' => 'no',
-					'data-caption'                 => wp_kses_post( get_the_title() ),
+					'data-caption'                 => element_pack_escape_shortcode_brackets( wp_kses_post( get_the_title() ) ),
 					'href'                         => esc_url( $img_url ),
 				],
 			],
@@ -7451,7 +7451,7 @@ trait Global_Controls_Functions {
 					<?php foreach ( $portfolio_categories as $slug => $category ) : ?>
 						<li class="bdt-ep-grid-filter" data-bdt-target="<?php echo esc_attr( trim( $slug ) ); ?>"
 							data-bdt-filter-control="[data-filter*='<?php echo esc_attr( trim( $slug ) ); ?>']">
-							<a href="#"><?php echo esc_html( $category ); ?></a>
+							<a href="#"><?php echo element_pack_escape_shortcode_brackets( esc_html( $category ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
 							<?php if ( $settings['show_filter_item_count'] === 'yes' ) : ?>
 								<span class="bdt-count"></span>
 							<?php endif; ?>
@@ -7482,7 +7482,7 @@ trait Global_Controls_Functions {
 				<?php foreach ( $portfolio_categories as $slug => $category ) : ?>
 					<li class="bdt-ep-grid-filter" data-bdt-target="<?php echo esc_attr( trim( $slug ) ); ?>"
 						data-bdt-filter-control="[data-filter*='<?php echo esc_attr( trim( $slug ) ); ?>']">
-						<a href="#"><?php echo esc_html( $category ); ?></a>
+						<a href="#"><?php echo element_pack_escape_shortcode_brackets( esc_html( $category ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
 						<?php if ( $settings['show_filter_item_count'] === 'yes' ) : ?>
 							<span class="bdt-count"></span>
 						<?php endif; ?>
@@ -8733,7 +8733,7 @@ trait Global_Controls_Functions {
 	                <?php foreach ($product_categories as $product_category => $value) : ?>
 	                    <?php $filter_name = get_term_by('slug', $value, 'course_category'); ?>
 	                    <li class="bdt-ep-grid-filter" data-bdt-filter-control="[data-filter*='bdtf-<?php echo esc_attr(trim($value)); ?>']">
-	                        <a href="#"><?php echo esc_html($filter_name->name); ?></a>
+	                        <a href="#"><?php echo element_pack_escape_shortcode_brackets(esc_html($filter_name->name)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
 	                    </li>
 	                <?php endforeach; ?>
 
@@ -8758,7 +8758,7 @@ trait Global_Controls_Functions {
 	            <?php foreach ($product_categories as $product_category => $value) : ?>
 	                <?php $filter_name = get_term_by('slug', $value, 'course_category'); ?>
 	                <li class="bdt-ep-grid-filter" data-bdt-filter-control="[data-filter*='bdtf-<?php echo esc_attr(trim($value)); ?>']">
-	                    <a href="#"><?php echo esc_html($filter_name->name); ?></a>
+	                    <a href="#"><?php echo element_pack_escape_shortcode_brackets(esc_html($filter_name->name)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
 	                </li>
 	            <?php endforeach; ?>
 	        </ul>
@@ -8805,18 +8805,18 @@ trait Global_Controls_Functions {
 		?>
 		<div <?php $this->print_render_attribute_string( 'learnpress-item' ); ?>>
 			<a class="ep-learnpress-image-wrap" href="<?php the_permalink(); ?>">
-				<img src="<?php echo esc_url( wp_get_attachment_image_url( get_post_thumbnail_id(), $settings['image_size'] ) ); ?>" alt="<?php echo esc_html( get_the_title() ); ?>">
+				<img src="<?php echo esc_url( wp_get_attachment_image_url( get_post_thumbnail_id(), $settings['image_size'] ) ); ?>" alt="<?php echo element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?>">
 			</a>
 
 			<div class="ep-learnpress-content-wrap">
 				<?php if ( $settings['show_categories'] ) : ?>
 					<div class="ep-learnpress-category">
-						<?php echo get_the_term_list( get_the_ID(), 'course_category' ); ?>
+						<?php echo element_pack_escape_shortcode_brackets( get_the_term_list( get_the_ID(), 'course_category' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_the_term_list() output, brackets turned into entities. ?>
 					</div>
 				<?php endif; ?>
 				<?php if ( $settings['show_instructor'] ) : ?>
 					<div class="ep-learnpress-instructor">
-						<?php echo wp_kses_post( $course->get_instructor_html() ); ?>
+						<?php echo element_pack_escape_shortcode_brackets( wp_kses_post( $course->get_instructor_html() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities. ?>
 					</div>
 				<?php endif; ?>
 				<?php if ( 'yes' === $settings['show_title'] ) :
@@ -8824,7 +8824,7 @@ trait Global_Controls_Functions {
 						'<%1$s class="ep-learnpress-title"><a href="%2$s">%3$s</a></%1$s>',
 						esc_attr( Utils::get_valid_html_tag( $settings['title_tags'] ) ),
 						esc_url( get_the_permalink() ),
-						esc_html( get_the_title() )
+						element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities.
 					);
 				endif; ?>
 
@@ -11240,7 +11240,7 @@ trait Global_Controls_Functions {
 		?>
 
 		<div class="bdt-tutor-course-header">
-			<a href="<?php the_permalink(); ?>"> <?php echo wp_kses_post($thumbnail_html); ?> </a>
+			<a href="<?php the_permalink(); ?>"> <?php echo element_pack_escape_shortcode_brackets(wp_kses_post($thumbnail_html)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities. ?> </a>
 			<div class="bdt-tutor-course-loop-header-meta">
 				<?php
 				$is_wishlisted = tutor_utils()->is_wishlisted($course_id);
@@ -11275,7 +11275,7 @@ trait Global_Controls_Functions {
 		<div class="bdt-tutor-course-loop-title">
 			<h2>
 				<a href="<?php the_permalink(); ?>">
-					<?php the_title() ?>
+					<?php echo element_pack_escape_shortcode_brackets(get_the_title()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 				</a>
 			</h2>
 		</div>
@@ -11314,14 +11314,14 @@ trait Global_Controls_Functions {
 
 			<?php if ('yes' == $settings['show_author_avatar']) : ?>
 				<div class="bdt-tutor-single-course-avatar">
-					<a href="<?php echo esc_url($profile_url); ?>"> <?php echo wp_kses_post(tutor_utils()->get_tutor_avatar($post->post_author)); ?></a>
+					<a href="<?php echo esc_url($profile_url); ?>"> <?php echo element_pack_escape_shortcode_brackets(wp_kses_post(tutor_utils()->get_tutor_avatar($post->post_author))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities. ?></a>
 				</div>
 			<?php endif; ?>
 
 			<?php if ('yes' == $settings['show_author_name']) : ?>
 				<div class="bdt-tutor-single-course-author-name">
 					<span><?php esc_html_e('by', 'bdthemes-element-pack-lite'); ?></span>
-					<a href="<?php echo esc_url($profile_url); ?>"><?php echo get_the_author(); ?></a>
+					<a href="<?php echo esc_url($profile_url); ?>"><?php echo element_pack_escape_shortcode_brackets(esc_html(get_the_author())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
 				</div>
 			<?php endif; ?>
 
@@ -11336,7 +11336,7 @@ trait Global_Controls_Functions {
 						foreach ($course_categories as $course_category) {
 							$category_name = $course_category->name;
 							$category_link = get_term_link($course_category->term_id);
-							echo "<a href='" . esc_url($category_link) . "'>" . esc_html($category_name) . "</a>";
+							echo "<a href='" . esc_url($category_link) . "'>" . element_pack_escape_shortcode_brackets(esc_html($category_name)) . "</a>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities.
 						}
 					}
 					?>
@@ -14144,7 +14144,7 @@ trait Global_Controls_Functions {
                     <?php foreach ($product_categories as $product_category => $value) : ?>
                         <?php $filter_name = get_term_by('slug', $value, 'download_category'); ?>
                         <li class="bdt-ep-grid-filter" data-bdt-filter-control="[data-filter*='bdtf-<?php echo esc_attr(trim($value)); ?>']">
-                            <a href="#"><?php echo esc_html($filter_name->name); ?></a>
+                            <a href="#"><?php echo element_pack_escape_shortcode_brackets(esc_html($filter_name->name)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
                         </li>
                     <?php endforeach; ?>
 
@@ -14168,7 +14168,7 @@ trait Global_Controls_Functions {
                 <?php foreach ($product_categories as $product_category => $value) : ?>
                     <?php $filter_name = get_term_by('slug', $value, 'download_category'); ?>
                     <li class="bdt-ep-grid-filter" data-bdt-filter-control="[data-filter*='bdtf-<?php echo esc_attr(trim($value)); ?>']">
-                        <a href="#"><?php echo esc_html($filter_name->name); ?></a>
+                        <a href="#"><?php echo element_pack_escape_shortcode_brackets(esc_html($filter_name->name)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -14242,7 +14242,7 @@ trait Global_Controls_Functions {
                         <div class="ep-edd-product-image-wrapper">
                             <div class="ep-edd-product-image">
                                 <a href="<?php the_permalink(); ?>">
-                                    <img src="<?php echo esc_url(wp_get_attachment_image_url(get_post_thumbnail_id(), $settings['image_size'])); ?>" alt="<?php echo esc_html(get_the_title()); ?>">
+                                    <img src="<?php echo esc_url(wp_get_attachment_image_url(get_post_thumbnail_id(), $settings['image_size'])); ?>" alt="<?php echo element_pack_escape_shortcode_brackets(esc_html(get_the_title())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?>">
                                 </a>
                                 <div class="ep-action-button">
                                     <?php if (function_exists('edd_price')) { ?>
@@ -14264,7 +14264,7 @@ trait Global_Controls_Functions {
                                 $category_list = wp_get_post_terms(get_the_ID(), 'download_category');
                                 foreach ($category_list as $term) {
                                     $term_link = get_term_link($term);
-                                    echo '<span class="ep-edd-category"><a href="' . esc_url($term_link) . '">' . esc_html($term->name) . '</a></span> ';
+                                    echo '<span class="ep-edd-category"><a href="' . esc_url($term_link) . '">' . element_pack_escape_shortcode_brackets(esc_html($term->name)) . '</a></span> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities.
                                 }
                             endif;
 
@@ -14273,7 +14273,7 @@ trait Global_Controls_Functions {
                                     '<%1$s class="ep-edd-title"><a href="%2$s">%3$s</a></%1$s>', 
                                     esc_attr( Utils::get_valid_html_tag( $settings['title_tags'] ) ), 
                                     esc_url( get_the_permalink() ), 
-                                    esc_html( get_the_title() )
+                                    element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities.
                                 );
                             endif;
 
@@ -14359,7 +14359,7 @@ trait Global_Controls_Functions {
                                 <div class="ep-edd-image-wrapper">
                                     <div class="ep-edd-image">
                                         <a href="<?php the_permalink(); ?>">
-                                            <img src="<?php echo esc_url(wp_get_attachment_image_url(get_post_thumbnail_id(), $settings['image_size'])); ?>" alt="<?php echo esc_html(get_the_title()); ?>">
+                                            <img src="<?php echo esc_url(wp_get_attachment_image_url(get_post_thumbnail_id(), $settings['image_size'])); ?>" alt="<?php echo element_pack_escape_shortcode_brackets(esc_html(get_the_title())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?>">
                                         </a>
                                     </div>
 
@@ -14380,7 +14380,7 @@ trait Global_Controls_Functions {
                                         $category_list = wp_get_post_terms(get_the_ID(), 'download_category');
                                         foreach ($category_list as $term) {
                                             $term_link = get_term_link($term);
-                                            echo '<span class="ep-edd-category"><a href="' . esc_url($term_link) . '">' . esc_html($term->name) . '</a></span> ';
+                                            echo '<span class="ep-edd-category"><a href="' . esc_url($term_link) . '">' . element_pack_escape_shortcode_brackets(esc_html($term->name)) . '</a></span> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities.
                                         }
                                     endif;
 
@@ -14389,7 +14389,7 @@ trait Global_Controls_Functions {
                                             '<%1$s class="ep-edd-title"><a href="%2$s">%3$s</a></%1$s>', 
                                             esc_attr( Utils::get_valid_html_tag( $settings['title_tags'] ) ), 
                                             esc_url( get_the_permalink() ), 
-                                            esc_html( get_the_title() )
+                                            element_pack_escape_shortcode_brackets( esc_html( get_the_title() ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities.
                                         );
                                     endif;
 
@@ -17855,9 +17855,9 @@ trait Global_Controls_Functions {
 
 		<div class="bdt-event-image bdt-background-cover">
 			<a href="<?php echo esc_url( $permalink ); ?>"
-			title="<?php echo esc_attr( get_the_title() ); ?>">
+			title="<?php echo element_pack_escape_shortcode_brackets( esc_attr( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() output, brackets turned into entities. ?>">
 				<img src="<?php echo esc_url( $thumb_url ); ?>"
-				alt="<?php echo esc_attr( get_the_title() ); ?>">
+				alt="<?php echo element_pack_escape_shortcode_brackets( esc_attr( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() output, brackets turned into entities. ?>">
 			</a>
 		</div>
 	<?php
@@ -17873,7 +17873,7 @@ trait Global_Controls_Functions {
 
 		<h3 class="bdt-event-title-wrap">
 			<a href="<?php echo ($settings['anchor_link'] == 'yes') ? esc_url( get_permalink()) : 'javascript:void(0);'; ?>" class="bdt-event-title">
-				<?php the_title() ?>
+				<?php echo element_pack_escape_shortcode_brackets( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_title() output, brackets turned into entities. ?>
 			</a>
 		</h3>
 	<?php
@@ -17910,10 +17910,12 @@ trait Global_Controls_Functions {
 		<div class="bdt-event-excerpt">
 			<?php
 
+			// strip_shortcodes() unwraps escaped shortcodes, and the_content runs
+			// do_shortcode() over widget output, so brackets are kept as text.
 			if (!$post->post_excerpt) {
-				echo wp_kses_post(strip_shortcodes(wp_trim_words($post->post_content, $this->get_settings('excerpt_length'))));
+				echo element_pack_escape_shortcode_brackets(wp_kses_post(strip_shortcodes(wp_trim_words($post->post_content, $this->get_settings('excerpt_length'))))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities.
 			} else {
-				echo wp_kses_post(strip_shortcodes(wp_trim_words($post->post_excerpt, $this->get_settings('excerpt_length'))));
+				echo element_pack_escape_shortcode_brackets(wp_kses_post(strip_shortcodes(wp_trim_words($post->post_excerpt, $this->get_settings('excerpt_length'))))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post() output, brackets turned into entities.
 			}
 
 			?>
@@ -18012,7 +18014,7 @@ trait Global_Controls_Functions {
 								<?php endif; ?>
 
 								<?php if ($address) : ?>
-									<a href="javascript:void(0);" bdt-tooltip="<?php echo esc_html(tribe_get_full_address()); ?>" class="ep-icon-location" aria-hidden="true"></a>
+									<a href="javascript:void(0);" bdt-tooltip="<?php echo element_pack_escape_shortcode_brackets(esc_attr(element_pack_tooltip_attr(element_pack_tooltip_kses(tribe_get_full_address())))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tooltip HTML kses'd and encoded once (UIkit inserts it as HTML), brackets turned into entities. ?>" class="ep-icon-location" aria-hidden="true"></a>
 								<?php endif; ?>
 
 							</div>
@@ -18062,7 +18064,7 @@ trait Global_Controls_Functions {
 							<?php endif; ?>
 
 							<?php if ($address) : ?>
-								<a href="javascript:void(0);" bdt-tooltip="<?php echo esc_html(tribe_get_full_address()); ?>" class="ep-icon-location" aria-hidden="true"></a>
+								<a href="javascript:void(0);" bdt-tooltip="<?php echo element_pack_escape_shortcode_brackets(esc_attr(element_pack_tooltip_attr(element_pack_tooltip_kses(tribe_get_full_address())))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tooltip HTML kses'd and encoded once (UIkit inserts it as HTML), brackets turned into entities. ?>" class="ep-icon-location" aria-hidden="true"></a>
 							<?php endif; ?>
 
 						</div>
@@ -24863,7 +24865,7 @@ trait Global_Controls_Functions {
                     <?php endif; ?>
                     <?php foreach ( $testi_categories as $slug => $name ) : ?>
                         <li class="bdt-ep-grid-filter" data-bdt-filter-control="[data-filter*='<?php echo esc_attr( strtolower( $slug ) ); ?>']">
-                            <a href="#"><?php echo esc_html( $name ); ?></a>
+                            <a href="#"><?php echo element_pack_escape_shortcode_brackets( esc_html( $name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -24876,7 +24878,7 @@ trait Global_Controls_Functions {
                 <?php endif; ?>
                 <?php foreach ( $testi_categories as $slug => $name ) : ?>
                     <li class="bdt-ep-grid-filter" data-bdt-filter-control="[data-filter*='<?php echo esc_attr( strtolower( $slug ) ); ?>']">
-                        <a href="#"><?php echo esc_html( $name ); ?></a>
+                        <a href="#"><?php echo element_pack_escape_shortcode_brackets( esc_html( $name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></a>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -25035,7 +25037,7 @@ trait Global_Controls_Functions {
 			?>
 			<h4 class="bdt-testimonial-carousel-title bdt-margin-remove-bottom">
 				<span itemprop="author" itemscope itemtype="https://schema.org/Person">
-					<span itemprop="name"><?php echo esc_html( $author_name ); ?></span>
+					<span itemprop="name"><?php echo element_pack_escape_shortcode_brackets( esc_html( $author_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></span>
 				</span><?php if ( $show_comma_condition ) {
 					echo ', ';
 				} ?>
@@ -25044,7 +25046,7 @@ trait Global_Controls_Functions {
 		} else {
 			?>
 			<h4 class="bdt-testimonial-carousel-title bdt-margin-remove-bottom" itemprop="name">
-				<?php echo esc_html( $author_name ); ?><?php if ( $show_comma_condition ) {
+				<?php echo element_pack_escape_shortcode_brackets( esc_html( $author_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?><?php if ( $show_comma_condition ) {
 					echo ', ';
 				} ?>
 			</h4>
@@ -25065,10 +25067,10 @@ trait Global_Controls_Functions {
         <h4 class="bdt-testimonial-grid-title bdt-margin-remove-bottom bdt-margin-remove-top">
             <?php if ( $use_schema ) : ?>
                 <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                    <span itemprop="name"><?php echo esc_html( $author_name ); ?></span>
+                    <span itemprop="name"><?php echo element_pack_escape_shortcode_brackets( esc_html( $author_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></span>
                 </span><?php if ( $show_comma ) { echo ', '; } ?>
             <?php else : ?>
-                <?php echo esc_html( $author_name ); ?><?php if ( $show_comma ) { echo ', '; } ?>
+                <?php echo element_pack_escape_shortcode_brackets( esc_html( $author_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?><?php if ( $show_comma ) { echo ', '; } ?>
             <?php endif; ?>
         </h4>
         <?php
@@ -25212,7 +25214,7 @@ trait Global_Controls_Functions {
 		?>
 		<div class="bdt-width-auto bdt-flex bdt-position-relative">
 			<div class="bdt-testimonial-carousel-img-wrapper bdt-overflow-hidden bdt-border-circle bdt-background-cover">
-				<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( $title_alt ); ?>" />
+				<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo element_pack_escape_shortcode_brackets( esc_attr( $title_alt ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() output, brackets turned into entities. ?>" />
 			</div>
 			<?php $this->render_testimonial_review_platform( $image_id, $settings ); ?>
 		</div>
@@ -25228,7 +25230,7 @@ trait Global_Controls_Functions {
         ?>
         <div class="bdt-flex bdt-position-relative">
             <div class="bdt-testimonial-grid-img-wrapper bdt-overflow-hidden bdt-border-circle bdt-background-cover">
-                <img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $title ); ?>" />
+                <img src="<?php echo esc_url( $src ); ?>" alt="<?php echo element_pack_escape_shortcode_brackets( esc_attr( $title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() output, brackets turned into entities. ?>" />
             </div>
             <?php $this->render_testimonial_review_platform( $image_id, $settings ); ?>
         </div>
@@ -25767,7 +25769,7 @@ trait Global_Controls_Functions {
 		?>
 		<div class="bdt-testimonial-thumb-wrap bdt-flex bdt-position-relative">
 			<div class="bdt-testimonial-thumb bdt-position-relative">
-				<img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $title ); ?>" />
+				<img src="<?php echo esc_url( $src ); ?>" alt="<?php echo element_pack_escape_shortcode_brackets( esc_attr( $title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() output, brackets turned into entities. ?>" />
 			</div>
 			<?php $this->render_testimonial_review_platform( get_the_ID(), $settings ); ?>
 		</div>
@@ -25827,10 +25829,10 @@ trait Global_Controls_Functions {
 				<div class="bdt-testimonial-title">
 					<?php if ( $use_schema ) : ?>
 						<span itemprop="author" itemscope itemtype="https://schema.org/Person">
-							<span itemprop="name"><?php echo esc_html( $author_name ); ?></span>
+							<span itemprop="name"><?php echo element_pack_escape_shortcode_brackets( esc_html( $author_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?></span>
 						</span><?php if ( $show_comma ) { echo ', '; } ?>
 					<?php else : ?>
-						<?php echo esc_html( $author_name ); ?><?php if ( $show_comma ) { echo ', '; } ?>
+						<?php echo element_pack_escape_shortcode_brackets( esc_html( $author_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_html() output, brackets turned into entities. ?><?php if ( $show_comma ) { echo ', '; } ?>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
