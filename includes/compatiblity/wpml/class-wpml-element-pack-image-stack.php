@@ -18,7 +18,7 @@ class WPML_ElementPack_Image_Stack extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'tooltip_text' );
+		return array( 'tooltip_text', 'link_url' => ['url'] );
 	}
 
 	/**
@@ -29,6 +29,9 @@ class WPML_ElementPack_Image_Stack extends WPML_Module_With_Items {
 		switch( $field ) {
 			case 'tooltip_text':
 				return esc_html__( 'Image Stack: Tooltip Text', 'bdthemes-element-pack-lite' );
+
+			case 'link_url':
+				return esc_html__( 'Image Stack: Link URL', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -43,6 +46,9 @@ class WPML_ElementPack_Image_Stack extends WPML_Module_With_Items {
 		switch( $field ) {
 			case 'tooltip_text':
 				return 'LINE';
+
+			case 'link_url':
+				return 'LINK';
 
 			default:
 				return '';

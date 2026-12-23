@@ -20,7 +20,7 @@ class WPML_ElementPack_Fancy_Icons extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'social_name' );
+		return array( 'social_name', 'social_link' => ['url'] );
 	}
 
 	/**
@@ -32,6 +32,9 @@ class WPML_ElementPack_Fancy_Icons extends WPML_Module_With_Items {
 
 			case 'social_name':
 				return esc_html__( 'Social Name', 'bdthemes-element-pack-lite' );
+
+			case 'social_link':
+				return esc_html__( 'Social Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -46,6 +49,9 @@ class WPML_ElementPack_Fancy_Icons extends WPML_Module_With_Items {
 		switch( $field ) {
 			case 'social_name':
 				return 'LINE';
+
+			case 'social_link':
+				return 'LINK';
 
 			default:
 				return '';

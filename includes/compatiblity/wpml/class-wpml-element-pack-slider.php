@@ -19,7 +19,7 @@ class WPML_ElementPack_Slider extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'tab_title', 'tab_content' );
+		return array( 'tab_title', 'tab_content', 'tab_link' => ['url'] );
 	}
 
 	/**
@@ -34,6 +34,9 @@ class WPML_ElementPack_Slider extends WPML_Module_With_Items {
 
 			case 'tab_content':
 				return esc_html__( 'Content', 'bdthemes-element-pack-lite' );
+
+			case 'tab_link':
+				return esc_html__( 'Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -51,6 +54,9 @@ class WPML_ElementPack_Slider extends WPML_Module_With_Items {
 
 			case 'tab_content':
 				return 'AREA';
+
+			case 'tab_link':
+				return 'LINK';
 
 			default:
 				return '';

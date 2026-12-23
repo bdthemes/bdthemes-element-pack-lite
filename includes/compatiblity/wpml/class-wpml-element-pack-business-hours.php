@@ -3,6 +3,10 @@ namespace ElementPack\Includes;
 
 /**
  * Class WPML_ElementPack_Business_Hours
+ *
+ * The "Business Days & Times" list. The dynamic list has its own class
+ * (WPML_ElementPack_Business_Hours_Dynamic): WPML writes a translated item back to
+ * the one repeater get_items_field() names, so a class must name exactly one.
  */
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -14,14 +18,14 @@ class WPML_ElementPack_Business_Hours extends WPML_Module_With_Items {
 	 * @return string
 	 */
 	public function get_items_field() {
-		return ['business_days_times', 'dynamic_days_times'];
+		return 'business_days_times';
 	}
 
 	/**
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'enter_day', 'enter_time', 'dynamic_enter_day_level', 'dynamic_close_text' );
+		return array( 'enter_day', 'enter_time' );
 	}
 
 	/**
@@ -36,12 +40,6 @@ class WPML_ElementPack_Business_Hours extends WPML_Module_With_Items {
 			case 'enter_time':
 				return esc_html__( 'Enter Time', 'bdthemes-element-pack-lite' );
 
-			case 'dynamic_enter_day_level':
-				return esc_html__( 'Day Level', 'bdthemes-element-pack-lite' );
-
-			case 'dynamic_close_text':
-				return esc_html__( 'Close Level', 'bdthemes-element-pack-lite' );
-
 			default:
 				return '';
 		}
@@ -54,15 +52,7 @@ class WPML_ElementPack_Business_Hours extends WPML_Module_With_Items {
 	protected function get_editor_type( $field ) {
 		switch( $field ) {
 			case 'enter_day':
-				return 'LINE';
-
 			case 'enter_time':
-				return 'LINE';
-
-			case 'dynamic_enter_day_level':
-				return 'LINE';
-
-			case 'dynamic_close_text':
 				return 'LINE';
 
 			default:

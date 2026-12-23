@@ -20,6 +20,7 @@ class WPML_ElementPack_Icon_Mobile_Menu extends WPML_Module_With_Items {
 	public function get_fields() {
 		return [
 			'menu_text',
+			'link' => array( 'url' ),
 		];
 	}
 
@@ -32,6 +33,9 @@ class WPML_ElementPack_Icon_Mobile_Menu extends WPML_Module_With_Items {
 		switch ( $field ) {
 			case 'menu_text':
 				return esc_html__( 'Icon Mobile Menu: Menu Text', 'bdthemes-element-pack-lite' );
+			case 'link':
+				return esc_html__( 'Link', 'bdthemes-element-pack-lite' );
+
 			default:
 				return '';
 		}
@@ -46,6 +50,9 @@ class WPML_ElementPack_Icon_Mobile_Menu extends WPML_Module_With_Items {
 		switch ( $field ) {
 			case 'menu_text':
 				return 'LINE';
+			case 'link':
+				return 'LINK';
+
 			default:
 				return '';
 		}

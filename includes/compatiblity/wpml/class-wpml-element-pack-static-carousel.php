@@ -19,7 +19,7 @@ class WPML_ElementPack_Static_Carousel extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'title', 'sub_title', 'text' );
+		return array( 'title', 'sub_title', 'text', 'readmore_link' => ['url'] );
 	}
 
 	/**
@@ -37,6 +37,9 @@ class WPML_ElementPack_Static_Carousel extends WPML_Module_With_Items {
 
 			case 'text':
 				return esc_html__( 'Text', 'bdthemes-element-pack-lite' );
+
+			case 'readmore_link':
+				return esc_html__( 'Read More Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -57,6 +60,9 @@ class WPML_ElementPack_Static_Carousel extends WPML_Module_With_Items {
 
 			case 'text':
 				return 'AREA';
+
+			case 'readmore_link':
+				return 'LINK';
 
 			default:
 				return '';
