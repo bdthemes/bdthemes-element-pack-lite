@@ -17,7 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * attribute through, so a Contributor could place `data-bdt-svg="src: ..."` or
  * `data-bdt-lightbox-panel="..."` in a post, submit it for review, and have the
  * component run when an administrator opens the post on a page that loads the
- * bundle (one Element Pack widget in the same document is enough).
+ * bundle (one Element Pack widget in the same document is enough). An Interactivity
+ * API directive can write such an attribute too: WordPress turns
+ * `data-wp-bind--data-bdt-notification` into a real `data-bdt-notification`
+ * attribute, on the server and in the browser, so a directive counts as the
+ * attribute its suffix names (see target_attribute_name()).
  *
  * This guard removes those attributes from markup on its way into the database
  * whenever the saving user lacks `unfiltered_html`: Elementor document saves (the
@@ -26,8 +30,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * HTML and are left alone, and the plugin's own PHP-rendered markup (which uses
  * `data-bdt-*` freely, see includes/helper.php) never passes through these filters.
  * The bundle itself also refuses non-http(s) SVG and lightbox iframe sources and
- * drops scripts, frames, forms, event handlers and script URLs from every fragment
- * it parses, so content stored before this guard existed cannot run script either.
+ * drops scripts, frames, forms, templates, event handlers and script URLs from
+ * every fragment it parses, so content stored before this guard existed cannot run
+ * script either.
  */
 final class Content_Guard {
 
@@ -221,13 +226,16 @@ final class Content_Guard {
 	 * Whether an attribute should be removed from untrusted markup.
 	 *
 	 * Either a `bdt-*` component attribute or UIkit's generic `attrs` carrier,
-	 * which applies its value as arbitrary attributes on the element. Neither is
-	 * ever emitted by a widget into content that passes through these filters.
+	 * which applies its value as arbitrary attributes on the element, or a
+	 * directive that would write one. Neither is ever emitted by a widget into
+	 * content that passes through these filters.
 	 *
 	 * @param string $name Attribute name.
 	 * @return bool
 	 */
 	public static function is_removable_attribute( $name ) {
+		$name = self::target_attribute_name( $name );
+
 		if ( self::is_component_attribute( $name ) ) {
 			return true;
 		}
@@ -254,7 +262,7 @@ final class Content_Guard {
 	 * @return bool
 	 */
 	public static function is_handler_option_attribute( $name ) {
-		$name = strtolower( (string) $name );
+		$name = self::target_attribute_name( $name );
 
 		return in_array( $name, [ 'data-settings', 'data-widget_type', 'data-element_type' ], true )
 			|| 0 === strpos( $name, 'data-tippy-' );
@@ -264,19 +272,60 @@ final class Content_Guard {
 	 * Whether an attribute name boots a UIkit component.
 	 *
 	 * UIkit drops a leading `data-` and then matches the `bdt-` prefix, so both
-	 * forms count. Compared case-insensitively, as HTML attribute names are.
+	 * forms count. Compared case-insensitively, as HTML attribute names are. A
+	 * directive that would write such an attribute counts too.
 	 *
 	 * @param string $name Attribute name.
 	 * @return bool
 	 */
 	public static function is_component_attribute( $name ) {
-		$name = strtolower( (string) $name );
+		$name = self::target_attribute_name( $name );
 
 		if ( 0 === strpos( $name, 'data-' ) ) {
 			$name = substr( $name, 5 );
 		}
 
 		return 0 === strpos( $name, 'bdt-' );
+	}
+
+	/**
+	 * The attribute an attribute name ends up as, lower-cased.
+	 *
+	 * An Interactivity API directive, `data-wp-<name>--<suffix>`, can write the
+	 * attribute its suffix names: WordPress turns `data-wp-bind--data-bdt-svg` into
+	 * a real `data-bdt-svg` attribute when it renders a block, and its script does
+	 * the same in the browser. A directive therefore stands for its suffix, without
+	 * the `---<id>` that may follow it. A suffix can itself be a directive, which a
+	 * binding would write, so this repeats. Any other name stands for itself.
+	 *
+	 * @param string $name Attribute name.
+	 * @return string
+	 */
+	public static function target_attribute_name( $name ) {
+		$name = strtolower( (string) $name );
+
+		while ( 0 === strpos( $name, 'data-wp-' ) ) {
+			$separator = strpos( $name, '--', 8 );
+
+			if ( false === $separator ) {
+				break;
+			}
+
+			$suffix    = (string) substr( $name, $separator + 2 );
+			$unique_id = strpos( $suffix, '---' );
+
+			if ( false !== $unique_id ) {
+				$suffix = (string) substr( $suffix, 0, $unique_id );
+			}
+
+			if ( '' === $suffix ) {
+				break;
+			}
+
+			$name = $suffix;
+		}
+
+		return $name;
 	}
 
 	/**

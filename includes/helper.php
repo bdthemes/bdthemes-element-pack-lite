@@ -467,14 +467,14 @@ function element_pack_post_pagination( $wp_query ) {
 
 	/** Previous Post Link */
 	if ( get_previous_posts_link() ) {
-		printf( '<li>%s</li>' . "\n", wp_kses_post( get_previous_posts_link( '<span data-bdt-pagination-previous></span>' ) ) );
+		printf( '<li>%s</li>' . "\n", wp_kses_post( element_pack_escape_shortcode_brackets_kses_safe( get_previous_posts_link( '<span data-bdt-pagination-previous></span>' ) ) ) );
 	}
 
 	/** Link to first page, plus ellipses if necessary */
 	if ( ! in_array( 1, $links ) ) {
 		$class = 1 == $paged ? ' class="current"' : '';
 
-		printf( '<li%1$s><a href="%2$s">%3$s</a></li>' . "\n", wp_kses_post( $class ), esc_url( get_pagenum_link( 1 ) ), '1' );
+		printf( '<li%1$s><a href="%2$s">%3$s</a></li>' . "\n", wp_kses_post( $class ), esc_url( element_pack_escape_url_shortcode_brackets( get_pagenum_link( 1 ) ) ), '1' );
 
 		if ( ! in_array( 2, $links ) ) {
 			echo '<li class="bdt-pagination-dot-dot"><span>...</span></li>';
@@ -486,7 +486,7 @@ function element_pack_post_pagination( $wp_query ) {
 
 	foreach ( (array) $links as $link ) {
 		$class = $paged == $link ? ' class="bdt-active"' : '';
-		printf( '<li%1$s><a href="%2$s">%3$s</a></li>' . "\n", wp_kses_post( $class ), esc_url( get_pagenum_link( $link ) ), esc_html( $link ) );
+		printf( '<li%1$s><a href="%2$s">%3$s</a></li>' . "\n", wp_kses_post( $class ), esc_url( element_pack_escape_url_shortcode_brackets( get_pagenum_link( $link ) ) ), esc_html( $link ) );
 	}
 
 	/** Link to last page, plus ellipses if necessary */
@@ -496,7 +496,7 @@ function element_pack_post_pagination( $wp_query ) {
 		}
 
 		$class = $paged == $max ? ' class="bdt-active"' : '';
-		printf( '<li%1$s><a href="%2$s">%3$s</a></li>' . "\n", wp_kses_post( $class ), esc_url( get_pagenum_link( $max ) ), wp_kses_post( $max ) );
+		printf( '<li%1$s><a href="%2$s">%3$s</a></li>' . "\n", wp_kses_post( $class ), esc_url( element_pack_escape_url_shortcode_brackets( get_pagenum_link( $max ) ) ), wp_kses_post( $max ) );
 	}
 
 	/** Next Post Link */
@@ -504,7 +504,7 @@ function element_pack_post_pagination( $wp_query ) {
 	if ( ! $next_link ) {
 		return;
 	}
-	echo '<li>' . wp_kses_post( $next_link ) . "</li>\n";
+	echo '<li>' . wp_kses_post( element_pack_escape_shortcode_brackets_kses_safe( $next_link ) ) . "</li>\n";
 	
 	echo '</ul>' . "\n";
 }
