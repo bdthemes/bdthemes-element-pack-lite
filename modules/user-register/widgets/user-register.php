@@ -2587,7 +2587,11 @@ class User_Register extends Module_Base {
 				</div>
 			<?php endif; ?>
 
-			<?php wp_nonce_field( 'ajax-login-nonce', 'bdt-user-register-sc' ); ?>
+			<?php
+			// No referer field: the AJAX handler does not read it, and core prints the
+			// request URL there with esc_url(), which can keep [ ] for do_shortcode().
+			wp_nonce_field( 'ajax-login-nonce', 'bdt-user-register-sc', false );
+			?>
 
 		</form>
 		<?php

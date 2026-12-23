@@ -215,10 +215,13 @@ if (!function_exists('element_pack_uikit_attrs_attribute_name')) {
      *
      * UIkit's data() helper drops a leading `data-` before looking the option up,
      * so both spellings count. Compared case-insensitively, as HTML attribute
-     * names are.
+     * names are. An Interactivity API directive that would write the attribute
+     * (`data-wp-bind--attrs`) counts too, see Content_Guard::target_attribute_name().
      */
     function element_pack_uikit_attrs_attribute_name($name) {
-        $name = strtolower((string) $name);
+        $name = class_exists('\ElementPack\Includes\Content_Guard')
+            ? \ElementPack\Includes\Content_Guard::target_attribute_name($name)
+            : strtolower((string) $name);
 
         if (0 === strpos($name, 'data-')) {
             $name = substr($name, 5);
