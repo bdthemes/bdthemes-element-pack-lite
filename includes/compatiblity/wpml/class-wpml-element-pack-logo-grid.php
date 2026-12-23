@@ -19,7 +19,7 @@ class WPML_ElementPack_Logo_Grid extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'name', 'description' );
+		return array( 'name', 'description', 'link' => ['url'] );
 	}
 
 	/**
@@ -34,6 +34,9 @@ class WPML_ElementPack_Logo_Grid extends WPML_Module_With_Items {
 
 			case 'description':
 				return esc_html__( 'Content', 'bdthemes-element-pack-lite' );
+
+			case 'link':
+				return esc_html__( 'Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -51,6 +54,9 @@ class WPML_ElementPack_Logo_Grid extends WPML_Module_With_Items {
 
 			case 'description':
 				return 'AREA';
+
+			case 'link':
+				return 'LINK';
 
 			default:
 				return '';

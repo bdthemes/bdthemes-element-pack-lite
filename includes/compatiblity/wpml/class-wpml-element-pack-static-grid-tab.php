@@ -21,7 +21,8 @@ class WPML_ElementPack_Static_Grid_Tab extends WPML_Module_With_Items {
 		return array(
 			'title',
 			'text',
-			'readmore_text'
+			'readmore_text',
+			'readmore_link' => ['url'],
 		);
 	}
 
@@ -39,6 +40,9 @@ class WPML_ElementPack_Static_Grid_Tab extends WPML_Module_With_Items {
 
 			case 'readmore_text':
 				return esc_html__('Read More Text', 'bdthemes-element-pack-lite');
+
+			case 'readmore_link':
+				return esc_html__('Read More Link', 'bdthemes-element-pack-lite');
 
 			default:
 				return '';
@@ -59,6 +63,9 @@ class WPML_ElementPack_Static_Grid_Tab extends WPML_Module_With_Items {
 
 			case 'text':
 				return 'AREA';
+
+			case 'readmore_link':
+				return 'LINK';
 
 			default:
 				return '';

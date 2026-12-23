@@ -94,8 +94,7 @@ abstract class WPML_Module_With_Items implements IWPML_Page_Builders_Module {
 
 					if ( $this->get_string_name( $node_id, $item[ $field ], $field, $element['widgetType'], $item['_id'] ) === $string->get_name() ) {
 						$item[ $field ] = $string->get_value();
-						$item['index'] = $key;
-						return $item;
+						return $this->updated_item( $key, $item );
 					}
 				} else {
 					foreach ( $field as $inner_field ) {
@@ -105,13 +104,49 @@ abstract class WPML_Module_With_Items implements IWPML_Page_Builders_Module {
 
 						if ( $this->get_string_name( $node_id, $item[ $field_key ][ $inner_field ], $field_key . '_' . $inner_field, $element['widgetType'], $item['_id'] ) === $string->get_name() ) {
 							$item[ $field_key ][ $inner_field ] = $string->get_value();
-							$item['index'] = $key;
-							return $item;
+							return $this->updated_item( $key, $item );
 						}
 					}
 				}
 			}
 		}
+
+		return $this->updated_item( null, null );
+	}
+
+	/**
+	 * Hand a translated item back in the form the running WPML reads.
+	 *
+	 * WPML 4.8 and later read `[ $key, $item ]` and skip `[ null, null ]`. Earlier versions
+	 * read the item itself, with its repeater index in `$item['index']`, and treat any
+	 * non-empty array as an item: given `[ $key, $item ]` they wrote it into the repeater
+	 * as an extra, empty item. WPML's own item class gained get_field_path() in the
+	 * release that changed this, so that method tells the two apart.
+	 *
+	 * @param int|string|null $key
+	 * @param array|null      $item
+	 *
+	 * @return array|null
+	 */
+	private function updated_item( $key, $item ) {
+		static $reads_index = null;
+
+		if ( null === $reads_index ) {
+			$reads_index = class_exists( 'WPML_Elementor_Module_With_Items' )
+				&& ! method_exists( 'WPML_Elementor_Module_With_Items', 'get_field_path' );
+		}
+
+		if ( ! $reads_index ) {
+			return [ $key, $item ];
+		}
+
+		if ( null === $item ) {
+			return null;
+		}
+
+		$item['index'] = $key;
+
+		return $item;
 	}
 
 	/**

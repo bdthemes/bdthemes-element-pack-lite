@@ -20,7 +20,7 @@ class WPML_ElementPack_Fancy_List extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'text', 'text_details' );
+		return array( 'text', 'text_details', 'link' => ['url'] );
 	}
 
 	/**
@@ -35,6 +35,9 @@ class WPML_ElementPack_Fancy_List extends WPML_Module_With_Items {
 
 			case 'text_details':
 				return esc_html__( 'Sub Title', 'bdthemes-element-pack-lite' );
+
+			case 'link':
+				return esc_html__( 'Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -52,6 +55,9 @@ class WPML_ElementPack_Fancy_List extends WPML_Module_With_Items {
 
 			case 'text_details':
 				return 'LINE';
+
+			case 'link':
+				return 'LINK';
 
 			default:
 				return '';

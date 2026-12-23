@@ -19,7 +19,7 @@ class WPML_ElementPack_Custom_Gallery extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'image_title', 'image_text' );
+		return array( 'image_title', 'image_text', 'image_link_video' => array( 'url' ), 'image_link_youtube' => array( 'url' ), 'image_link_google_map' => array( 'url' ), 'image_link_website' => array( 'url' ) );
 	}
 
 	/**
@@ -33,6 +33,18 @@ class WPML_ElementPack_Custom_Gallery extends WPML_Module_With_Items {
 
 			case 'image_text':
 				return esc_html__( 'Content', 'bdthemes-element-pack-lite' );
+
+			case 'image_link_video':
+				return esc_html__( 'Video Source', 'bdthemes-element-pack-lite' );
+
+			case 'image_link_youtube':
+				return esc_html__( 'YouTube Source', 'bdthemes-element-pack-lite' );
+
+			case 'image_link_google_map':
+				return esc_html__( 'Google Map Embed URL', 'bdthemes-element-pack-lite' );
+
+			case 'image_link_website':
+				return esc_html__( 'Custom Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -50,6 +62,18 @@ class WPML_ElementPack_Custom_Gallery extends WPML_Module_With_Items {
 
 			case 'image_text':
 				return 'AREA';
+
+			case 'image_link_video':
+				return 'LINK';
+
+			case 'image_link_youtube':
+				return 'LINK';
+
+			case 'image_link_google_map':
+				return 'LINK';
+
+			case 'image_link_website':
+				return 'LINK';
 
 			default:
 				return '';

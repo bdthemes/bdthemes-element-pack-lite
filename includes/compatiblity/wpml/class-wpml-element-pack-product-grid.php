@@ -30,6 +30,7 @@ class WPML_ElementPack_Product_Grid extends WPML_Elementor_Module_With_Items {
 			'time',
 			'rating_count',
 			'badge_text',
+			'readmore_link' => ['url'],
 		];
 	}
 
@@ -57,6 +58,9 @@ class WPML_ElementPack_Product_Grid extends WPML_Elementor_Module_With_Items {
 			case 'badge_text':
 				return esc_html__( 'Badge Text', 'bdthemes-element-pack-lite' );
 
+			case 'readmore_link':
+				return esc_html__( 'Read More Link', 'bdthemes-element-pack-lite' );
+
 			default:
 				return '';
 		}
@@ -77,6 +81,9 @@ class WPML_ElementPack_Product_Grid extends WPML_Elementor_Module_With_Items {
 
 			case 'text':
 				return 'AREA';
+
+			case 'readmore_link':
+				return 'LINK';
 
 			default:
 				return '';

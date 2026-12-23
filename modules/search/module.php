@@ -169,6 +169,9 @@ class Module extends Element_Pack_Module_Base {
 				'post_status'    => 'publish',
 				// Never match password-protected posts: core only excludes them for logged-out users.
 				'has_password'   => false,
+				// get_posts() skips the query filters by default, and those are what
+				// WPML and Polylang use to limit results to the visitor's language.
+				'suppress_filters' => false,
 			];
 
 			/**

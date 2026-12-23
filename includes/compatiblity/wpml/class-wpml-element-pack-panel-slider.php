@@ -19,7 +19,7 @@ class WPML_ElementPack_Panel_Slider extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'tab_title', 'tab_content', 'button_text' );
+		return array( 'tab_title', 'tab_content', 'button_text', 'tab_link' => ['url'] );
 	}
 
 	/**
@@ -36,6 +36,9 @@ class WPML_ElementPack_Panel_Slider extends WPML_Module_With_Items {
 
 			case 'button_text':
 				return esc_html__( 'Text', 'bdthemes-element-pack-lite' );
+
+			case 'tab_link':
+				return esc_html__( 'Link', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -56,6 +59,9 @@ class WPML_ElementPack_Panel_Slider extends WPML_Module_With_Items {
 
 			case 'button_text':
 				return 'LINE';
+
+			case 'tab_link':
+				return 'LINK';
 
 			default:
 				return '';

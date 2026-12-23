@@ -19,7 +19,7 @@ class WPML_ElementPack_Price_List extends WPML_Module_With_Items {
 	 * @return array
 	 */
 	public function get_fields() {
-		return array( 'price', 'title', 'item_description' );
+		return array( 'price', 'title', 'item_description', 'old_price', 'item_badge', 'link' => array( 'url' ) );
 	}
 
 	/**
@@ -36,6 +36,15 @@ class WPML_ElementPack_Price_List extends WPML_Module_With_Items {
 
 			case 'item_description':
 				return esc_html__( 'Description', 'bdthemes-element-pack-lite' );
+
+			case 'old_price':
+				return esc_html__( 'Old Price', 'bdthemes-element-pack-lite' );
+
+			case 'item_badge':
+				return esc_html__( 'Badge', 'bdthemes-element-pack-lite' );
+
+			case 'link':
+				return esc_html__( 'Link URL', 'bdthemes-element-pack-lite' );
 
 			default:
 				return '';
@@ -56,6 +65,15 @@ class WPML_ElementPack_Price_List extends WPML_Module_With_Items {
 
 			case 'item_description':
 				return 'AREA';
+
+			case 'old_price':
+				return 'LINE';
+
+			case 'item_badge':
+				return 'LINE';
+
+			case 'link':
+				return 'LINK';
 
 			default:
 				return '';
