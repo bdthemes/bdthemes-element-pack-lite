@@ -123,6 +123,33 @@ class Module extends Element_Pack_Module_Base {
 		return 3;
 	}
 
+	/**
+	 * Sanitize the widget settings sent with a live search request.
+	 *
+	 * The Include / Exclude controls are multi-selects, so the browser sends them as
+	 * arrays. sanitize_text_field() returns '' for an array, which silently dropped
+	 * every filter; these keys are sanitized per item instead and always come back
+	 * as a list. Every other setting stays a plain string.
+	 *
+	 * @param array $raw Unslashed $_POST['settings'].
+	 * @return array
+	 */
+	private function sanitize_ajax_search_settings( $raw ) {
+		$list_keys = [ 'include_by', 'exclude_by', 'include_author_ids', 'exclude_author_ids', 'include_term_ids', 'exclude_term_ids', 'exclude_ids' ];
+		$settings  = [];
+
+		foreach ( $raw as $key => $value ) {
+			if ( in_array( $key, $list_keys, true ) ) {
+				// A nested array inside the list becomes '' and is dropped with the other empty items.
+				$settings[ $key ] = array_values( array_filter( array_map( 'sanitize_text_field', (array) $value ), 'strlen' ) );
+			} else {
+				$settings[ $key ] = sanitize_text_field( $value );
+			}
+		}
+
+		return $settings;
+	}
+
 	public function element_pack_ajax_search() {
 		global $post;
 
@@ -132,7 +159,7 @@ class Module extends Element_Pack_Module_Base {
 
 		$result       = array( 'results' => array() );
 		$search_input = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : '';
-		$settings     = isset( $_POST['settings'] ) ? array_map( 'sanitize_text_field', wp_unslash( (array) $_POST['settings'] ) ) : [];
+		$settings     = isset( $_POST['settings'] ) ? $this->sanitize_ajax_search_settings( wp_unslash( (array) $_POST['settings'] ) ) : [];
 
 		if ( strlen( $search_input ) >= 3 ) {
 
@@ -177,15 +204,17 @@ class Module extends Element_Pack_Module_Base {
 			/**
 			 * Set Authors
 			 */
+			$include_by    = isset( $settings['include_by'] ) ? $settings['include_by'] : [];
+			$exclude_by    = isset( $settings['exclude_by'] ) ? $settings['exclude_by'] : [];
 			$include_users = [];
 			$exclude_users = [];
 			if ( ! empty( $settings['include_author_ids'] ) ) {
-				if ( in_array( 'authors', $settings['include_by'] ) ) {
+				if ( in_array( 'authors', $include_by, true ) ) {
 					$include_users = wp_parse_id_list( $settings['include_author_ids'] );
 				}
 			}
 			if ( ! empty( $settings['exclude_author_ids'] ) ) {
-				if ( in_array( 'authors', $settings['exclude_by'] ) ) {
+				if ( in_array( 'authors', $exclude_by, true ) ) {
 					$exclude_users = wp_parse_id_list( $settings['exclude_author_ids'] );
 					$include_users = array_diff( $include_users, $exclude_users );
 				}
@@ -207,12 +236,12 @@ class Module extends Element_Pack_Module_Base {
 			$terms_query   = [];
 
 			if ( ! empty( $settings['include_term_ids'] ) ) {
-				if ( in_array( 'terms', $settings['include_by'] ) ) {
+				if ( in_array( 'terms', $include_by, true ) ) {
 					$include_terms = wp_parse_id_list( $settings['include_term_ids'] );
 				}
 			}
 			if ( ! empty( $settings['exclude_term_ids'] ) ) {
-				if ( in_array( 'terms', $settings['exclude_by'] ) ) {
+				if ( in_array( 'terms', $exclude_by, true ) ) {
 					$exclude_terms = wp_parse_id_list( $settings['exclude_term_ids'] );
 					$include_terms = array_diff( $include_terms, $exclude_terms );
 				}
