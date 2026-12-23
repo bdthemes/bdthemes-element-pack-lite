@@ -5,7 +5,7 @@ Tags: elementor widgets, widgets for elementor, elementor addons, AI elementor t
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4.0
-Stable tag: 10.0.22
+Stable tag: 10.0.23
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Elementor requires at least: 4.0.0
@@ -320,6 +320,17 @@ https://youtu.be/NhaIMIrFh1Q?si=GA64tzuOaEAYqAvV
 10. Others Elementor Widgets List
 
 == Changelog ==
+
+= 10.0.23 [23rd December 2026] =
+
+* Security: More widgets show text from users as plain text, never as a shortcode
+* Security: Event widgets: the venue address tooltip is safer
+* Security: Pagination links no longer run shortcodes
+* Security: Stricter checks on widget content and notifications
+* Fixed: WPML: Search live results show only the visitor's language
+* Fixed: WPML: pages with Business Hours now translate
+* Fixed: WPML: slides, tabs and other list items keep their translations on WPML 4.8 and later
+* Fixed: WPML: more widget texts and links can be translated, and each link keeps its own translation
 
 = 10.0.22 [15th December 2026] =
 
